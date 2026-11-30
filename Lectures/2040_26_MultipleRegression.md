@@ -27,7 +27,9 @@ Wouldn't it be nice to add these other variables into our model? We can!
 >     * The output now depends on both $x$ and $y$
 
 A regression model with more than one variable as an input is known as __Multiple Regression__.
+
 $$y = b_0 + b_1x_1 + b_2x_2$$
+
 $$y = b_0 + b_1x_1 + b_2x_2 + b_3x_3 + \dots$$
 
 > Regression Worksheet in Excel

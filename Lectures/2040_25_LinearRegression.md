@@ -47,9 +47,13 @@ We're going to finish this semester looking at two simple models to make predict
 * Logistic Regression to predict categories
 
 ## Linear Regression (Least Squares Regression)
+
 $$y = b_0 + b_1x$$
+
 $$b_1 = \frac{s_y}{s_x}R$$
+
 $$y-\bar{y} = b_1(x-\bar{x}) \qquad\to\qquad y = \bar{y}-b_1\bar{x} + b_1x$$
+
 $$\to \qquad \text{Let }b_0 = \bar{y}-b_1\bar{x} \qquad \to \qquad y = b_0 + b_1x$$
 
 > In Excel, calculate a correlation on the Duke Forest dataset (Price vs Area)

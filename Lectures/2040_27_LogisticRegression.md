@@ -23,11 +23,15 @@ Remember:
 * Logistic regression uses a value $x$ and our parameters to predict a category
 
 ## The logistic regression equation
+
 $$transformation(p) = \beta_0 + \beta_1x$$
+
 $$transformation(p) = f(x) \tag\text{where }f(x) = \beta_0 + \beta_1x$$
 
 Logit Transformation
+
 $$logit(p) = \ln\left(\frac{p}{1-p}\right) = f(x)$$
+
 $$p = \frac{e^f(x)}{1 + e^{f(x)}}$$
 
 > Plot this function on Desmos
@@ -40,12 +44,13 @@ $$p = \frac{e^f(x)}{1 + e^{f(x)}}$$
 
 ## What if there's more than one variable?
 With linear regression, we just added more terms to our regression equation. We do the same here.
+
 $$p = \frac{e^f(x)}{1 + e^{f(x)}} \qquad f(x) = \beta_0 + \beta_1x_1 + \beta_2x_2 + \beta_3x_3 + \dots$$
 
 -----
 # Homework
 ## Reading
-* 
+* 9.5 Introduction to Logistic Regression
 
 ## Exercises
 1. Exercise () from section () exercises
