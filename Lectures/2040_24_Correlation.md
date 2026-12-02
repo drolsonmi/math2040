@@ -33,7 +33,7 @@ In a perfect relationship, a scatterplot would show points along a straight line
 
 $$y = b_0 + b_1 x$$
 
-Reality, there are always outside influences (confounding variables), creating an error $\epsilon$.
+In reality, there are always outside influences (confounding variables), creating an error $\epsilon$.
 
 $$y = b_0 + b_1 x + \epsilon$$
 
@@ -42,51 +42,71 @@ $$y = b_0 + b_1 x + \epsilon$$
 
 We'll focus on linear regression here.
 
-## Predictions and Residuals
-Once we have a line (learn how to make it later), we can use it to make predictions:
-
-$$y_i = b_0 + b_1 x_i + e_i \qquad \hat{y}_i = b_0 + b_1 x_i$$
-
-> Example: 
->   * Temperature: [52, 52, 54, 54, 52, 52, 48, 46, 45, 43, 45, 45, 46, 46, 46, 46]
->   * Relative Humidity: [62, 58, 47, 50, 50, 54, 62, 66, 70, 76, 76, 70, 71, 66, 71, 76]
->
-> $$y = 182.07 - 2.446x$$
->
-> What is the humidity if the temperature is 50F?
->
-> $$y = 182.07 - 2.446(50) = 59.77$$
-> 
-> Desmos: Add the predictions
+> Show Desmos: Linear Regression
+>   - Residuals
 
 Obviously, it's not perfect. We can calculate the error between a prediction and the true value, also known a __residual__.
 
 $$y_i-\hat{y}_i = (b_0 + b_1x_i + e_i) - (b_0 + b_1x_i) = e_i$$
 
-> Desmos: Add the residuals
+How do we know we have the right line? When the variance of the residuals is minimized
 
-We want to get the best line. To get this, we need the correlation.
+> Show Desmos: Linear Regression
+>   - Variance of Residuals
+>   - Rotate line until variance is minimized
+
+To find this line, we need something called the correlation.
 
 ## Correlation
 In a perfect relationship, a scatterplot would show points along a straight line.
 * Indicates the two variables are related to each other and not influenced from other variables
 
-$$y = b_0 + b_1 x$$
+$$y = b_0 + b_1 x \qquad \epsilon = 0$$
 
-This perfect relationship has a 100% correlation ($r = 1.0$). The __correlation__ indicates the strength of the relationship. It takes on a value between -1.0 and +1.0.
+This perfect relationship has a 100% correlation ($R = 1.0$). The __correlation__ indicates the strength of the relationship. It takes on a value between -1.0 and +1.0.
 * Show an image of high correlation, moderate correlation, low correlation
 
 We find the correlation using the variability of the x-variable and of the y-variable
 
 $$R = \frac{1}{n-1}\sum \frac{x_i-\bar{x}}{s_x}\frac{y_i-\bar{y}}{s_y} = \frac{\sum z_xz_y}{n-1}$$
 
-> What is the correlation in the Temperature vs. Relative Humidity example above?
+> __Example__: Let's look at the relationship between temperature and relative humidity.
+>   - Display the Temperature and Relative Humidity data (put into Excel). We'll do the other data later as we work on the problem.
+>
+> | Temperature | Relative Humidity |  $z_x$ |  $z_y$ | $z_x\cdot z_y$ |
+> | :---------: | :---------------: | :----: | :----: | :------------: |
+> | 52          | 62                |  1.009 | -0.211 | -0.213         |
+> | 52          | 58                |  1.009 | -0.620 | -0.626         |
+> | 54          | 47                |  1.548 | -1.745 | -2.700         |
+> | 54          | 50                |  1.548 | -1.438 | -2.225         |
+> | 52          | 50                |  1.009 | -1.438 | -1.451         |
+> | 52          | 54                |  1.009 | -1.029 | -1.039         |
+> | 48          | 62                | -0.067 | -0.211 |  0.014         |
+> | 46          | 66                | -0.606 |  0.198 | -0.120         |
+> | 45          | 70                | -0.875 |  0.607 | -0.531         |
+> | 43          | 76                | -1.413 |  1.221 | -1.725         |
+> | 45          | 76                | -0.875 |  1.221 | -1.068         |
+> | 45          | 70                | -0.875 |  0.607 | -0.531         |
+> | 46          | 71                | -0.606 |  0.709 | -0.430         |
+> | 46          | 66                | -0.606 |  0.198 | -0.120         |
+> | 46          | 71                | -0.606 |  0.709 | -0.430         |
+> | 46          | 76                | -0.606 |  1.221 | -0.739         |
+>
+> Find the mean and standard deviation for x and y
+>   * For x:  $\bar{x} = 48.250 \qquad s_x = 3.715$
+>   * For y:  $\bar{y} = 64.063 \qquad s_y = 9.781$
+>
+> Find the z-scores for each point in x and y, then multiply them together. Take the average of these products following the correlation equation
+>
+> $$R = \frac{1}{n-1}\sum z_xz_y = \frac{1}{16-1}(-13.933) = -0.9289$$
 
 ## $R^2$ coefficient
 Although *R* is commonly used to describe the relationship, it is more common to use $R^2$
 * $R^2$ describes what amount of variation in the dependent variable can be attributed to variations in the independent variable
 
-
+> $$R^2 = (-0.9289)^2 = 0.8628$$
+>
+> 86.28% of the variation in the relative humidity can be attributed to variations in the temperature
 
 -----
 # Homework

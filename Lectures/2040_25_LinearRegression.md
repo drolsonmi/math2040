@@ -50,19 +50,75 @@ We're going to finish this semester looking at two simple models to make predict
 
 $$y = b_0 + b_1x$$
 
+In statistics, the y-intercept ($b_0$) is known as the __bias__ term and the slope ($b_1$) is known as the __weight__ applied to $x$. Here is how we find them:
+
 $$b_1 = \frac{s_y}{s_x}R$$
 
 $$y-\bar{y} = b_1(x-\bar{x}) \qquad\to\qquad y = \bar{y}-b_1\bar{x} + b_1x$$
 
 $$\to \qquad \text{Let }b_0 = \bar{y}-b_1\bar{x} \qquad \to \qquad y = b_0 + b_1x$$
 
-> In Excel, calculate a correlation on the Duke Forest dataset (Price vs Area)
->    * Scatterplot
->    * Calculate Correlation
->    * Find slope and y-intercept
->    * Predict house price if the area is 4750 sq ft
+> __Example__: Let's continue our look at the relationship between temperature and relative humidity.
+> | Temperature | Relative Humidity |
+> | :---------: | :---------------: |
+> | 52          | 62                |
+> | 52          | 58                |
+> | 54          | 47                |
+> | 54          | 50                |
+> | 52          | 50                |
+> | 52          | 54                |
+> | 48          | 62                |
+> | 46          | 66                |
+> | 45          | 70                |
+> | 43          | 76                |
+> | 45          | 76                |
+> | 45          | 70                |
+> | 46          | 71                |
+> | 46          | 66                |
+> | 46          | 71                |
+> | 46          | 76                |
+>
+> We saw last time that $R = -0.9289$. We also found the mean and standard deviation for both x and y
+>   * For x:  $\bar{x} = 48.250 \qquad s_x = 3.715$
+>   * For y:  $\bar{y} = 64.063 \qquad s_y = 9.781$
+>
+> $$b_1 = \frac{s_y}{s_x}R = \frac{9.781}{3.715}(-0.9289) = -2.446$$
+>
+> $$b_0 = \bar{y} - b_1\bar{x} = 9.781 - (-2.446*48.25) = 182.065$$
+>
+> $$y = 182.065 - 2.446x$$
+
+
+## Predictions and Residuals
+Once we have a line, we can use it to make predictions:
+
+Recall that this prediction will not be perfect. We can calculate the error between a prediction and the true value, also known a __residual__.
+
+$$y_i = b_0 + b_1 x_i + e_i \qquad \hat{y}_i = b_0 + b_1 x_i$$
+
+$$y_i-\hat{y}_i = (b_0 + b_1x_i + e_i) - (b_0 + b_1x_i) = e_i$$
+
+> Desmos: Add the predictions and the residuals
+
+> What is the humidity if the temperature is 50F?
+>
+> $$y = 182.07 - 2.446(50) = 59.77$$
+
 
 ## Interpolation vs Extrapolation
+If we use a value of $x$ in our predictions that is inside the range of our $x$ data, we call this __interpolation__.
+
+$$x = 50 \qquad y = 182.07 - 2.446(50) = 59.77$$
+
+An interpolation is a good prediction *if* the correlation is high. If the correlation is not high, then an interpolation should only be used knowing that there could be significant errors.
+
+If we use a value of $x$ in our predictions that is *outside* of the range of our $x$ data, we call this __extrapolation__.
+
+$$x = 30 \qquad y = 182.07 - 2.446(30) = 108.69$$
+
+- Notice that this indicates a 108.69% humidity - This is impossible!! Why?
+
+We don't know the behavior of the data outside of our range. It could continue in a straight line, or it could curve. We have no way of knowing. *We should always be careful with extrapolation*. It can be used, but only if we understand the scenario cleanly.
 
 # Inference for Linear Regression
 Our sample has a correlation of $R$. What is the population's correlation ($\rho$)? What are the population's bias ($\beta_0$) and parameter ($\beta_1$)? Are we sure that we have a strong correlation for our population?
@@ -72,6 +128,16 @@ $$y = \beta_0 + \beta_1 x$$
     * $\beta_0 = b_0 \pm ME$
     * $\beta_1 = b_1 \pm ME$
 * We can also do a hypothesis test to see if these measures are significant
+    * $H_0:  \rho = 0 \qquad H_0:  \beta_1 = 0$
+    * $H_A:  \rho < 0 \qquad H_A:  \beta_1 < 0$
+    * $H_A:  \rho > 0 \qquad H_A:  \beta_1 > 0$
+    * $H_A:  \rho \ne 0 \qquad H_A:  \beta_1 \ne 0$
+
+## Conditions of a Linear Regression test
+- Sample must be random
+- Data must be linear
+- No extreme outliers
+
 
 > Do a Linear Regression Test in Excel
 
