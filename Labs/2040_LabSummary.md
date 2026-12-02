@@ -54,12 +54,8 @@ Excel project
 
 # Lab 5: Distributions
 
-# Lab 6: Inference with 1 Categorical Sample
+# Lab 6: Categorical Inference
 
-# Lab 7: Inference with multiple Categorical Samples
+# Lab 7: Quantitative Inference
 
-# Lab 8: Inference with Quantitative Samples
-
-# Lab 9: ANOVA
-
-# Lab 10: Correlation and Regression
+# Lab 8: Correlation and Regression
