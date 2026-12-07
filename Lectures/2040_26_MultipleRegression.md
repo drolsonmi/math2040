@@ -28,13 +28,18 @@ Wouldn't it be nice to add these other variables into our model? We can!
 
 A regression model with more than one variable as an input is known as __Multiple Regression__.
 
-$$y = b_0 + b_1x_1 + b_2x_2$$
-
 $$y = b_0 + b_1x_1 + b_2x_2 + b_3x_3 + \dots$$
 
 > Regression Worksheet in Excel
 
+## Correlation and $R^2$
+Calculating the correlation coefficient is more difficult with more variables. We saw how to calculate *R* between two variables. Here is another form to find the correlation:
 
+$$R^2 = 1 - \frac{\text{variance of residuals}}{\text{variance of outcomes}} = 1 - \frac{s_{residuals}^2}{s_{outcomes}^2}$$
+
+However, the variability with more than two variables will cause a more biased estimate. To compensate, we use the adjusted $R^2$ equation:
+
+$$R_{adj}^2 = 1 - \frac{s_{residuals}^2 / (n-k-1)}{s_{outcomes}^2 / (n-1)}$$
 
 -----
 # Homework

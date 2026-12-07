@@ -19,7 +19,9 @@ Remember:
 
 ## Purpose
 * Linear regression uses a value $x$ and our parameters to predict a numerical value
+
     $$\hat{y} = \beta_0 + \beta_1 x$$
+
 * Logistic regression uses a value $x$ and our parameters to predict a category
 
 ## The logistic regression equation
@@ -53,5 +55,5 @@ $$p = \frac{e^f(x)}{1 + e^{f(x)}} \qquad f(x) = \beta_0 + \beta_1x_1 + \beta_2x_
 * 9.5 Introduction to Logistic Regression
 
 ## Exercises
-1. Exercise () from section () exercises
-2. Exercise () from chapter () exercises
+1. Exercise 9.16 from section 9.5 exercises
+2. Continuing exercise 9.16: On a particular day, the temperature at the time of a launch is $61^\circ F$. Use your model to find the probability that the O-ring is damaged.
